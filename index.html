@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept Codex | تقييم الاسم والتسعير وخطة الماركتينج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020;--panel:#121a33;--panel2:#18224a;--line:#26315c;
+  --text:#e8ecf8;--muted:#9aa5c7;--accent:#5eead4;--accent2:#818cf8;--warn:#fbbf24;--bad:#f87171;--good:#4ade80;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;font-size:16.5px}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.hero{padding:72px 0 48px;background:radial-gradient(1200px 500px at 80% -10%,rgba(129,140,248,.25),transparent),radial-gradient(900px 400px at 0% 0%,rgba(94,234,212,.15),transparent);border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);border:1px solid rgba(94,234,212,.35);padding:4px 12px;border-radius:99px;margin-bottom:18px;direction:ltr}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.35;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;margin-top:16px;max-width:820px}
+nav.toc{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;padding:6px 14px;border-radius:8px}
+nav.toc a:hover{background:var(--panel2);color:var(--text)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:28px;font-weight:800;margin-bottom:8px}
+h2 .n{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:18px;margin-left:10px}
+h3{font-size:20px;margin:30px 0 12px;color:#c7d0f0}
+p{margin:10px 0}
+ul,ol{padding-right:22px;margin:10px 0}
+li{margin:6px 0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h4{font-size:17px;margin-bottom:6px}
+.card.k{border-top:3px solid var(--accent)}
+.card.k2{border-top:3px solid var(--accent2)}
+.card.k3{border-top:3px solid var(--warn)}
+.verdict{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(94,234,212,.12),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:18px;padding:22px;margin:22px 0}
+.score{font-family:'JetBrains Mono',monospace;font-size:40px;font-weight:700;color:var(--warn);min-width:96px;text-align:center}
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);font-weight:700;color:#d6dcf5}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+tr:last-child td{border-bottom:none}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:20px 0}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
+.plan.pop{border:2px solid var(--accent);box-shadow:0 0 0 6px rgba(94,234,212,.07)}
+.plan .badge{position:absolute;top:-13px;left:20px;background:var(--accent);color:#06221d;font-weight:800;font-size:12.5px;padding:3px 12px;border-radius:99px}
+.plan h4{font-size:20px;direction:ltr;text-align:right}
+.plan .who{color:var(--muted);font-size:14px}
+.price{font-size:38px;font-weight:800;margin:10px 0 0}
+.price small{font-size:15px;color:var(--muted);font-weight:600}
+.gulf{color:var(--accent2);font-weight:700;font-size:15px}
+.plan ul{list-style:none;padding:0;margin-top:14px}
+.plan li{padding-right:22px;position:relative;font-size:14.5px}
+.plan li::before{content:"✓";position:absolute;right:0;color:var(--accent);font-weight:800}
+.note{border-right:4px solid var(--warn);background:rgba(251,191,36,.08);padding:14px 18px;border-radius:10px;margin:16px 0}
+.note.info{border-color:var(--accent2);background:rgba(129,140,248,.08)}
+.note.ok{border-color:var(--good);background:rgba(74,222,128,.07)}
+.timeline{position:relative;margin:22px 0;padding-right:28px}
+.timeline::before{content:"";position:absolute;right:8px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.phase{position:relative;margin-bottom:26px}
+.phase::before{content:"";position:absolute;right:-26px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.phase h4{font-size:19px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kpi span{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13.5px}
+.bar{display:flex;height:38px;border-radius:10px;overflow:hidden;margin:14px 0;font-size:13px;font-weight:700}
+.bar div{display:flex;align-items:center;justify-content:center;color:#0b1020}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:14px 58px 14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#06221d;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sources{columns:2 320px;font-size:13.5px;color:var(--muted)}
+.sources li{break-inside:avoid;margin:4px 0}
+.sources a{word-break:break-all}
+footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
+.ltr{direction:ltr;unicode-bidi:embed}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Concept Codex · Startup Plan · Dec 2026</div>
+    <h1>Concept Codex:<br><span>تقييم الاسم، والتسعير، وخطة الماركتينج</span></h1>
+    <p class="lead">خطة عملية لفريق من 3 أشخاص في البداية، بيقدّم برنامج صيدليات SaaS باشتراك شهري ومنتجات SaaS تانية وبرمجة مواقع، والسوق المستهدف مصر والوطن العربي.</p>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#tldr">الخلاصة</a>
+  <a href="#name">تقييم الاسم</a>
+  <a href="#pharmacy">تسعير الصيدليات</a>
+  <a href="#web">تسعير المواقع</a>
+  <a href="#marketing">خطة الماركتينج</a>
+  <a href="#roadmap">الخطة المرحلية</a>
+  <a href="#support">دعم الشركات الناشئة</a>
+  <a href="#actions">المطلوب منك</a>
+</div></nav>
+
+<main>
+<!-- TLDR -->
+<section id="tldr"><div class="wrap">
+  <h2><span class="n">00</span>الخلاصة</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card k"><h4>🏷️ الاسم</h4><p>ينفع كاسم للشركة الأم. لكن كلمة <b class="ltr">Codex</b> عليها زحمة: OpenAI عندها منتج بالاسم ده، وفيه شركتين برمجة مصريتين بيستخدموها. خلّي برنامج الصيدليات باسم عربي مستقل.</p></div>
+    <div class="card k2"><h4>💰 التسعير</h4><p>الصيدليات في مصر بتدفع من 299 لـ799 جنيه في الشهر. الباقات المقترحة: <b>349 / 699 / 1,199 جنيه</b> + 1,000 جنيه تأسيس. وفي الخليج: <b>129 / 229 ريال</b>.</p></div>
+    <div class="card k3"><h4>📣 الماركتينج</h4><p>أقوى ورقة معاك هي الإلزام الحكومي: الإيصال الإلكتروني وتتبع الدواء. بيع ميداني، وإحالات، وجروبات الصيادلة، وقدّم على برنامج <b class="ltr">Start IT</b> من ITIDA.</p></div>
+  </div>
+</div></section>
+
+<!-- NAME -->
+<section id="name"><div class="wrap">
+  <h2><span class="n">01</span>تقييم اسم «Concept Codex»</h2>
+  <div class="verdict">
+    <div class="score">6.5<small style="font-size:16px">/10</small></div>
+    <div><b>الحكم:</b> مناسب كاسم شركة (مظلّة B2B) يناسب Fiverr والعملاء الدوليين. لكنه ضعيف كاسم منتج للصيدلي المصري، ومينفعش يتختصر لـ«Codex» لوحده.</div>
+  </div>
+
+  <h3>اللي لقيناه</h3>
+  <ul>
+    <li><b>مفيش شركة اسمها «Concept Codex» بالحرف.</b> اللي ظهر في البحث كان مجرد ميزة جوه لعبة مفتوحة المصدر وحساب مطوّر اسمه ConceptCodes. ده كويس، بس مش ضمان.</li>
+    <li><b>OpenAI Codex:</b> وكيل برمجة بالذكاء الاصطناعي، وOpenAI سجّلت علامة CODEX في أمريكا (فئة 9 وفئة 42، ومنها SaaS).</li>
+    <li><b>منافسين في مصر:</b> «Codex Solution» (بتقدم CRM وأنظمة) و«CodeX Technologies» (وكالة تطوير برمجيات). هما في نفس السوق ونفس النشاط، فاحتمال العملاء يتلخبطوا بينكم وارد.</li>
+    <li><b>المعنى:</b> Codex يعني مخطوطة، وConcept يعني فكرة. يعني الاسم ممكن يتفهم «مرجع الأفكار»، وده معنى إيجابي يناسب شركة برمجة.</li>
+  </ul>
+
+  <h3>النطق والكتابة</h3>
+  <div class="table-wrap"><table>
+    <tr><th>البُعد</th><th>التقييم</th></tr>
+    <tr><td>النطق المصري</td><td>«كونسبت كودِكس»: واضح، بس ناس كتير هتقولها «كونسيبت»</td></tr>
+    <tr><td>النطق الخليجي</td><td>سهل على جمهور البزنس، وأصعب على صاحب صيدلية مش متعود على الإنجليزي</td></tr>
+    <tr><td>الكتابة بالعربي</td><td>مفيش كتابة واحدة متفق عليها (كونسبت كودكس / كونسيبت كوديكس)، وده بيضعف البحث وبيخلّي الناس تسأل «اكتبها إزاي؟»</td></tr>
+    <tr><td>الطول</td><td>4 مقاطع، وده مقبول لاسم شركة بس طويل لاسم منتج</td></tr>
+    <tr><td>SEO</td><td>كلمة «Codex» لوحدها مستحيل تنافس عليها. الاسم كامل سهل تتصدر بيه في البحث عن البراند</td></tr>
+  </table></div>
+
+  <h3>التوصية</h3>
+  <ol class="steps">
+    <li><b>خلّي «Concept Codex» اسم الشركة</b>، واكتبه دايمًا كامل (ConceptCodex كلمة واحدة في الدومين والحسابات). متختصروش أبدًا لـ«Codex».</li>
+    <li><b>سمّي برنامج الصيدليات باسم مستقل</b> من مقطعين، يتكتب بالعربي والإنجليزي بنفس الطريقة. ممكن تختار من الاتجاهات دي (بعد ما تتأكد إنها متاحة): «روشتة / Roshetta» (مصرية أكتر)، أو «دوايا / Dawaya»، أو «رفّ / Raff»، أو «PharmaDesk»، وتحت الاسم سطر «by Concept Codex».</li>
+    <li><b>احجز فورًا:</b> conceptcodex.com (ولو مش متاح خد .io أو .dev) + conceptcodex.com.eg + حساب @conceptcodex على كل المنصات.</li>
+    <li><b>العلامة التجارية:</b> اعمل بحث في مكتب العلامات المصري في الفئتين 9 و42، وسجّل الاسم مع اللوجو كعلامة واحدة.</li>
+  </ol>
+  <div class="note">⚠️ ماقدرناش نتأكد مباشرةً إذا كانت الدومينات والحسابات متاحة. افحصها بنفسك قبل ما تطبع أي حاجة أو تعمل لوجو.</div>
+</div></section>
+
+<!-- PHARMACY PRICING -->
+<section id="pharmacy"><div class="wrap">
+  <h2><span class="n">02</span>تسعير برنامج الصيدليات</h2>
+  <p>سعر الصرف في 14 ديسمبر 2026 حوالي <b>54 جنيه للدولار</b>. عدد الصيدليات المرخصة في مصر حسب هيئة الدواء <b>87,608 صيدلية</b> (الربع التالت 2026). لو وصلت لـ0.5% بس منهم بمتوسط 500 جنيه، هيبقى عندك إيراد شهري متكرر حوالي <b>200,000 جنيه</b>.</p>
+
+  <h3>المنافسين في مصر</h3>
+  <div class="table-wrap"><table>
+    <tr><th>المنتج</th><th>النموذج</th><th>السعر</th><th>ملاحظات</th></tr>
+    <tr><td>كاشير – Starter</td><td>سحابي شهري</td><td>299 ج/شهر</td><td>جهاز واحد، تجربة 14 يوم</td></tr>
+    <tr><td>كاشير – Business</td><td>سحابي شهري</td><td>799 ج/شهر</td><td>أكتر من جهاز + تطبيق موبايل</td></tr>
+    <tr><td>NAMRA</td><td>سحابي</td><td>من 499 ج</td><td>بيقول إنه متوافق مع ETA وزاتكا</td></tr>
+    <tr><td>KanariRx</td><td>Freemium</td><td>بيبدأ مجاني</td><td>برنامج إحالة 105 ج، وبيشتغل أوفلاين</td></tr>
+    <tr><td>برامج تقليدية</td><td>رخصة دائمة</td><td>5,000–20,000+ ج</td><td>تقدير Aumet</td></tr>
+  </table></div>
+
+  <h3>المنافسين في الخليج</h3>
+  <div class="table-wrap"><table>
+    <tr><th>المنتج</th><th>السعر</th></tr>
+    <tr><td>فاتورة – Standard</td><td>799 ريال/سنة (حوالي 67 ريال في الشهر)</td></tr>
+    <tr><td>سي ماش</td><td>650 ريال/سنة لكل فرع</td></tr>
+    <tr><td>رواء</td><td>275 / 367 / 708 ريال/شهر (بدفع سنوي)</td></tr>
+    <tr><td>ProBase Pharmacy</td><td>399 / 899 / 1,899 ريال/شهر</td></tr>
+  </table></div>
+
+  <h3>الباقات المقترحة</h3>
+  <div class="pricing">
+    <div class="plan">
+      <h4>Basic</h4><div class="who">صيدلية صغيرة، جهاز واحد</div>
+      <div class="price">349 <small>ج/شهر</small></div>
+      <div class="gulf">الخليج: 129 ريال / درهم</div>
+      <ul><li>بيع وكاشير ومخزون</li><li>تنبيهات الصلاحية</li><li>بدائل بالمادة الفعالة</li><li>تقارير يومية</li><li>دعم على واتساب</li></ul>
+    </div>
+    <div class="plan pop">
+      <span class="badge">الأكثر طلبًا</span>
+      <h4>Pro</h4><div class="who">صيدلية بورديات</div>
+      <div class="price">699 <small>ج/شهر</small></div>
+      <div class="gulf">الخليج: 229 ريال / درهم</div>
+      <ul><li>كل اللي في Basic</li><li>حتى 3 أجهزة و5 مستخدمين</li><li>الإيصال الإلكتروني ETA / زاتكا المرحلة 2</li><li>قراءة باركود الدواء 2D</li><li>حسابات الموردين والشركات</li><li>تطبيق للمالك</li></ul>
+    </div>
+    <div class="plan">
+      <h4>Chain</h4><div class="who">سلاسل وفروع</div>
+      <div class="price">1,199 <small>ج + 499 لكل فرع</small></div>
+      <div class="gulf">الخليج: 399 ريال + 179 لكل فرع</div>
+      <ul><li>كل اللي في Pro</li><li>تحويلات بين الفروع</li><li>تقارير بتقارن الفروع ببعض</li><li>صلاحيات متقدمة + API</li></ul>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h4>رسوم التأسيس</h4><p>1,000 جنيه (إدخال الأصناف وتدريب ساعتين)، وبتتلغي لو اشترك سنوي. في الخليج 499 ريال.</p></div>
+    <div class="card"><h4>الاشتراك السنوي</h4><p>يدفع 10 شهور وياخد 12 (خصم حوالي 17%). ده بيقلل الإلغاء وبيوفر عليك رسوم الدفع.</p></div>
+    <div class="card"><h4>تجربة مجانية</h4><p>14 يوم، بشرط إنك تعمل التأسيس بنفسك في الصيدلية. التجربة من غير تأسيس نادرًا ما بتتحول لاشتراك.</p></div>
+    <div class="card"><h4>«صيدلية مؤسِّسة»</h4><p>أول 20 صيدلية تاخد خصم 50% لمدة 12 شهر، وفي المقابل: شهادة فيديو، وإحالة صيدليتين، وجلسة ملاحظات كل شهر.</p></div>
+    <div class="card"><h4>برنامج الإحالة</h4><p>شهر مجاني للصيدلية اللي جابت العميل، وخصم 10% على السنوي للصيدلية الجديدة.</p></div>
+    <div class="card"><h4>الدفع</h4><p>Paymob (2.75% + 3 ج على الكارت، وبيدعم المحافظ وفوري). السنوي بـ InstaPay أو تحويل بنكي. الحساب يتوقف بعد 7 أيام تأخير والبيانات تفضل محفوظة.</p></div>
+  </div>
+
+  <h3>الامتثال للقوانين = مبرر لسعر Pro</h3>
+  <ul>
+    <li><b>مصر – الإيصال الإلكتروني (ETA):</b> الصيدليات من الفئات المستهدفة، والمطلوب نظام نقاط بيع مسجّل ومربوط بالـAPI بتاع مصلحة الضرائب.</li>
+    <li><b>مصر – تتبع الدواء:</b> القرار 475 لسنة 2025، والمرحلة الأولى بدأت في 4 مارس 2026، والقرار 612 لسنة 2026 فرض كود موحد على العبوات.</li>
+    <li><b>السعودية – زاتكا المرحلة 2 + منصة «رصد»:</b> الموجة 25 حدّها 187,500 ريال وموعدها 1 فبراير 2027. <b>متدخلش السعودية قبل ما الربط ده يبقى جاهز.</b></li>
+  </ul>
+  <div class="note info">💡 حط في العقود المصرية بند «مراجعة الأسعار كل 6 شهور»، وسعّر الخليج والعملاء الدوليين بالدولار أو الريال.</div>
+</div></section>
+
+<!-- WEB PRICING -->
+<section id="web"><div class="wrap">
+  <h2><span class="n">03</span>تسعير برمجة المواقع</h2>
+  <h3>أسعار السوق</h3>
+  <div class="table-wrap"><table>
+    <tr><th>النوع</th><th>مصر</th><th>السعودية</th></tr>
+    <tr><td>صفحة هبوط</td><td>4,000–9,000 ج</td><td>من 1,500 ريال</td></tr>
+    <tr><td>موقع شركة</td><td>8,000–40,000 ج</td><td>3,450–15,000 ريال</td></tr>
+    <tr><td>متجر إلكتروني</td><td>15,000–110,000 ج</td><td>10,000–60,000 ريال</td></tr>
+    <tr><td>نظام / منصة مخصصة</td><td>من 45,000–70,000 ج</td><td>من 30,000 ريال</td></tr>
+    <tr><td>فريلانسرز</td><td>3,000–10,000 ج</td><td>—</td></tr>
+  </table></div>
+
+  <h3>باقات Concept Codex المقترحة</h3>
+  <div class="table-wrap"><table>
+    <tr><th>الباقة</th><th>عميل مصري</th><th>عميل خليجي</th><th>دولي (Fiverr / Upwork)</th></tr>
+    <tr><td>Landing Page</td><td>6,500 ج</td><td>1,800 ريال</td><td class="ltr">$250–400</td></tr>
+    <tr><td>موقع شركة (5–8 صفحات، عربي وإنجليزي)</td><td>15,000–22,000 ج</td><td>4,500–7,500 ريال</td><td class="ltr">$700–1,500</td></tr>
+    <tr><td>متجر إلكتروني</td><td>من 28,000 ج</td><td>من 9,000 ريال</td><td class="ltr">$1,500+</td></tr>
+    <tr><td>Web App مخصص (Angular / NestJS)</td><td>من 60,000 ج</td><td>من 25,000 ريال</td><td class="ltr">$4,000+</td></tr>
+    <tr><td>صيانة واستضافة شهرية</td><td>800–1,500 ج</td><td>250–500 ريال</td><td class="ltr">$50–150</td></tr>
+  </table></div>
+  <div class="note">خلّيك في <b>نص السوق</b>، مش في القاع. واحسب عمولة المنصة جوه السعر: Fiverr بتاخد 20%، وخمسات 20%، ومستقل حوالي 15%.</div>
+</div></section>
+
+<!-- MARKETING -->
+<section id="marketing"><div class="wrap">
+  <h2><span class="n">04</span>خطة الماركتينج</h2>
+  <h3>المبادئ</h3>
+  <div class="grid g3">
+    <div class="card k"><h4>1. البيع وش لوش</h4><p>الإعلانات بتجيب عملاء محتملين، لكن الزيارة والديمو هما اللي بيقفلوا البيعة.</p></div>
+    <div class="card k2"><h4>2. الامتثال هو الـHook</h4><p>«جاهز للإيصال الإلكتروني وتتبع الدواء، ودعم مصري بيرد عليك».</p></div>
+    <div class="card k3"><h4>3. قسّموا الشغل</h4><p>واحد للمبيعات الميدانية، وواحد للمنتج والدعم، وواحد للويب والمحتوى.</p></div>
+  </div>
+  <div class="note">⚖️ <b>مهم:</b> البرنامج اتعمل في الأول لعميل. اتأكد إن العقد بيسمحلك تبيعه لغيره كـSaaS، أو اتفق معاه كتابةً قبل ما تطلقه.</div>
+
+  <h3>قنوات الصيدليات (مصر)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>القناة</th><th>التكتيك</th><th>التكلفة</th></tr>
+    <tr><td>زيارات ميدانية</td><td>15–20 صيدلية في الأسبوع في منطقة واحدة، وديمو 10 دقايق على تابلت</td><td>مواصلات + مطبوعات</td></tr>
+    <tr><td>جروبات الصيادلة</td><td>محتوى تعليمي (الإيصال الإلكتروني، تتبع الدواء، جرد الصلاحيات)</td><td>مجاني</td></tr>
+    <tr><td>المخازن والمندوبين</td><td>عمولة 20% من أول سنة على كل صيدلية يجيبها</td><td>بتدفع بس لما يجيب عميل</td></tr>
+    <tr><td>الإحالة</td><td>شهر مجاني للي جاب العميل، وخصم للعميل الجديد</td><td>إيراد مؤجل</td></tr>
+    <tr><td>النقابة والكليات</td><td>ورشة مجانية «الصيدلية الرقمية»</td><td>منخفضة</td></tr>
+    <tr><td>الصيدليات الجديدة</td><td>حوالي 2,339 طلب ترخيص جديد في الربع، وأصحابها لسه بيختاروا برنامج</td><td>محتوى وإعلانات</td></tr>
+  </table></div>
+
+  <h3>قنوات خدمات الويب</h3>
+  <ul>
+    <li><b>Fiverr:</b> الـgig الحالي يفضل نقطة البداية، وزوّد gigs متخصصة: Angular dashboard، وNestJS API، وArabic RTL website.</li>
+    <li><b>مستقل وخمسات:</b> للعملاء الخليجيين. اكتب عرض قصير ومعاه رابط case study.</li>
+    <li><b>LinkedIn:</b> 3 منشورات في الأسبوع من المؤسسين عن تجربة بناء SaaS بالعربي.</li>
+    <li><b>Portfolio:</b> موقع Concept Codex نفسه + 3 case studies، وأولهم برنامج الصيدليات.</li>
+    <li><b>SEO بالعربي:</b> «برنامج صيدلية سحابي»، «برنامج صيدلية متوافق مع الإيصال الإلكتروني»، «تكلفة تصميم موقع».</li>
+  </ul>
+
+  <h3>الميزانية لما تبدأ تصرف: 7,500 ج في الشهر</h3>
+  <div class="bar">
+    <div style="width:40%;background:var(--accent)">فيسبوك/إنستجرام 40%</div>
+    <div style="width:25%;background:var(--accent2)">ميداني 25%</div>
+    <div style="width:20%;background:var(--warn)">Google 20%</div>
+    <div style="width:15%;background:#f9a8d4">أدوات 15%</div>
+  </div>
+  <p><b>القاعدة:</b> ماتزوّدش الميزانية غير لما تكلفة جلب العميل (CAC) تبقى أقل من 3 أضعاف الاشتراك الشهري. تقديرات تكلفة النقرة (CPC) على جوجل في مصر بتختلف كتير من مصدر للتاني (من 0.20 لـ0.60 دولار تقريبًا)، فابدأ صغير وقيس النتيجة.</p>
+</div></section>
+
+<!-- ROADMAP -->
+<section id="roadmap"><div class="wrap">
+  <h2><span class="n">05</span>الخطة المرحلية</h2>
+  <div class="timeline">
+    <div class="phase">
+      <h4>المرحلة 1: أول 90 يوم (التأسيس والتأكد إن الفكرة شغالة)</h4>
+      <ul>
+        <li><b>أسبوع 1–2:</b> احجز الدومين والحسابات، واعمل بحث العلامة التجارية، واختار اسم المنتج، واتفق على الملكية الفكرية، واعمل صفحة هبوط فيها فيديو ديمو 90 ثانية.</li>
+        <li><b>أسبوع 3–4:</b> جهّز ديمو ببيانات حقيقية، وكتيب بيع من صفحة واحدة، وانشر 3 منشورات تعليمية في جروبات الصيادلة.</li>
+        <li><b>أسبوع 5–8:</b> زُر 15–20 صيدلية في الأسبوع، وسجّل أول 10 «صيدليات مؤسِّسة».</li>
+        <li><b>أسبوع 9–12:</b> صلّح على حسب الملاحظات، وسجّل 3 شهادات فيديو، وأطلق برنامج الإحالة، وقدّم على Start IT.</li>
+        <li><b>بالتوازي:</b> حسّن الـgig على Fiverr وزوّد 2 جداد، وقدّم 5 عروض على مستقل في الأسبوع، وانشر 3 منشورات على LinkedIn في الأسبوع.</li>
+      </ul>
+      <div class="kpi"><span>60 ديمو</span><span>20 في التجربة</span><span>10 مدفوعين</span><span>صفر إلغاء</span><span>2–3 مشاريع ويب (30–60 ألف ج)</span></div>
+    </div>
+    <div class="phase">
+      <h4>المرحلة 2: الشهور 3–6 (تكرار اللي نجح وفتح قنوات جديدة)</h4>
+      <ul>
+        <li>شراكة مع مخزن أدوية أو شركة توزيع بنظام العمولة.</li>
+        <li>ويبينار كل شهر: «صيدليتك جاهزة للإيصال الإلكتروني؟»</li>
+        <li>إعلانات مدفوعة صغيرة على فيسبوك وجوجل.</li>
+        <li>مقالتين SEO في الأسبوع.</li>
+      </ul>
+      <div class="kpi"><span>40 صيدلية</span><span>إيراد شهري ≈ 20,000 ج</span><span>إلغاء أقل من 3%</span><span>30% من الإحالات</span></div>
+    </div>
+    <div class="phase">
+      <h4>المرحلة 3: الشهور 6–12 (التوسع)</h4>
+      <ul>
+        <li>دخول 2–3 محافظات جديدة بنفس الطريقة.</li>
+        <li>تجهيز الربط مع زاتكا ورصد، وبعدها تجربة مع 3–5 صيدليات في السعودية.</li>
+        <li>إطلاق باقة Chain واستهداف السلاسل الصغيرة (3–10 فروع).</li>
+      </ul>
+      <div class="kpi"><span>120 صيدلية</span><span>إيراد شهري 60–80 ألف ج</span><span>5 عملاء في الخليج</span><span>الويب 25–35% من الإيراد</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SUPPORT -->
+<section id="support"><div class="wrap">
+  <h2><span class="n">06</span>دعم الشركات الناشئة</h2>
+  <div class="table-wrap"><table>
+    <tr><th>الجهة</th><th>العرض</th><th>ملاحظة</th></tr>
+    <tr><td><b>ITIDA / TIEC – Start IT</b> ⭐</td><td>480,000 ج من غير ما ياخدوا حصة في الشركة، واحتضان 12 شهر، و10,000$ رصيد AWS</td><td>التقديم بيفتح كل 3 شهور. <b>أنسب خيار ليكم</b></td></tr>
+    <tr><td>AUC Venture Lab</td><td>برنامج تسريع 3 شهور من غير ما ياخدوا حصة</td><td>دورتين في السنة</td></tr>
+    <tr><td>Flat6Labs</td><td>65–120 ألف دولار مقابل حصة صغيرة</td><td>شروط القاهرة لسنة 2026 مش مؤكدة</td></tr>
+    <tr><td>Falak Startups</td><td>لحد 2 مليون جنيه مقابل حصة</td><td>النسبة مش منشورة</td></tr>
+    <tr><td>السعودية – رخصة رائد أعمال (MISA)</td><td>رسوم 2,000 ريال في السنة بدل 60,000</td><td>محتاجة خطاب دعم</td></tr>
+    <tr><td>منشآت – بيبان</td><td>بوابة الشركات الناشئة للتوسع في السعودية</td><td>فرصة كويسة للتعارف وتجربة السوق</td></tr>
+  </table></div>
+</div></section>
+
+<!-- ACTIONS -->
+<section id="actions"><div class="wrap">
+  <h2><span class="n">07</span>المطلوب منك</h2>
+  <ol class="steps">
+    <li><b>الأسبوع ده:</b> احجز الدومين والحسابات، وابدأ بحث العلامة التجارية (فئة 9 و42)، واختار اسم برنامج الصيدليات.</li>
+    <li><b>أسعار الإطلاق في مصر:</b> 349 / 699 / 1,199 (+499 لكل فرع)، وتأسيس 1,000 ج، والسنوي بسعر 10 شهور، وخصم 50% لأول 20 صيدلية.</li>
+    <li><b>رسالة المنتج:</b> «جاهز للإيصال الإلكتروني وتتبع الدواء، ودعم مصري بيرد عليك».</li>
+    <li><b>الخليج:</b> بعد ما الربط مع زاتكا ورصد يبقى جاهز، ويبقى عندك 50–100 عميل مصري ثابت.</li>
+    <li><b>التمويل:</b> صرف على الشركة من خدمات الويب في السنة الأولى، وقدّم على Start IT.</li>
+  </ol>
+  <div class="note info"><b>تحفظات:</b> أسعار المنافسين جاية من صفحاتهم أو من بلوجات تسويقية، فاعتبرها نطاقات تقريبية. ومواعيد الإلزام بالإيصال الإلكتروني وتتبع الدواء بتتغير بقرارات جديدة، فراجع موقع مصلحة الضرائب وهيئة الدواء قبل ما تلتزم بحاجة مع أي عميل.</div>
+</div></section>
+
+<!-- SOURCES -->
+<section id="sources"><div class="wrap">
+  <h2><span class="n">08</span>المصادر</h2>
+  <ol class="sources">
+    <li><a href="https://www.trademarkia.com/codex-97797253">Trademarkia – CODEX</a></li>
+    <li><a href="https://github.com/ConceptCodes">GitHub – ConceptCodes</a></li>
+    <li><a href="https://github.com/codextechorg">GitHub – CodeX Technologies</a></li>
+    <li><a href="https://codex-solution.com/">Codex Solution</a></li>
+    <li><a href="https://trademarks.justia.com/997/53/codex-99753639.html">Justia – CODEX</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Codex_(disambiguation)">Wikipedia – Codex</a></li>
+    <li><a href="https://www.youm7.com/story/2026/12/14/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%AA%D8%AD%D8%AA-%D8%B3%D9%82%D9%81-%D8%A7%D9%84%D9%80-55-%D8%AC%D9%86%D9%8A%D9%87%D8%A7%D9%8B-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83/7653985">اليوم السابع – سعر الدولار</a></li>
+    <li><a href="https://kashir.net/systems/pharmacy">كاشير – برنامج الصيدليات</a></li>
+    <li><a href="https://www.getnamra.com/pharmacy-software">NAMRA Pharmacy</a></li>
+    <li><a href="https://www.kanarirx.com/">KanariRx</a></li>
+    <li><a href="https://aumet.com/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A8%D8%B1%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA-%D8%AF%D9%84%D9%8A%D9%84%D9%83-%D9%84%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7/">Aumet – أسعار برامج الصيدليات</a></li>
+    <li><a href="https://brand1me.com/blog/post/pharmacy-management-system-egypt-2026/">Brand1me – مصر 2026</a></li>
+    <li><a href="https://brand1me.com/blog/post/pharmacy-management-system-saudi/">Brand1me – السعودية</a></li>
+    <li><a href="https://www.mbalfa.com/ar/blog/egypt-eta-e-receipt-guide">دليل الإيصال الإلكتروني</a></li>
+    <li><a href="https://www.elwatannews.com/news/details/8388689">الوطن – القرار 612 لسنة 2026</a></li>
+    <li><a href="https://www.madamasr.com/2026/03/26/feature/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D9%84%D9%84%D8%AF%D9%88%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B8%D9%88/">مدى مصر – تتبع الدواء</a></li>
+    <li><a href="https://kaidolab.com/blog/zatca-phase-2-waves-2026/">ZATCA Phase 2 Waves</a></li>
+    <li><a href="https://riv-erp.com/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%B1%D8%B5%D8%AF/">منصة رصد</a></li>
+    <li><a href="https://paymentreview.com/reviews/paymob/">Paymob Review</a></li>
+    <li><a href="https://www.alborsaanews.com/2026/10/19/2000438">البورصة – عدد الصيدليات</a></li>
+    <li><a href="https://adbenchly.com/country/egypt/">Adbenchly – Egypt CPC</a></li>
+    <li><a href="https://entasher.com/blog/452/google-ads-costs-in-egypt-the-gulf2025b2b-advertising-price-guide">Entasher – Google Ads</a></li>
+    <li><a href="https://en.incarabia.com/auc-venture-lab-opens-applications-for-cycle-26-of-its-spring-2026-accelerator-program-805099.html">AUC Venture Lab</a></li>
+    <li><a href="https://flat6labs.com/funds-type/seed-funding/">Flat6Labs</a></li>
+    <li><a href="https://www.openvc.app/fund/Falak%20Startups">Falak Startups</a></li>
+    <li><a href="https://www.wamda.com/2024/09/tawaref-series-saudi-entrepreneurship-licence-glance">Wamda – رخصة رائد أعمال</a></li>
+    <li><a href="https://www.prnewswire.com/news-releases/biban-forum-2025-concludes-in-riyadh-with-agreements-worth-over-usd-10-1-billion-and-record-global-participation-302609439.html">Biban Forum 2025</a></li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">Concept Codex · خطة ديسمبر 2026</div></footer>
+</body>
+</html>
